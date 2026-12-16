@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>התקנת Stremio בעברית</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f8,#0b1518);--card:light-dark(#fff,#132126);--ink:light-dark(#10191c,#e8f1f3);--mute:light-dark(#53646a,#9fb3b9);--teal:#0b5d63;--acc:#ff2e7e;--line:light-dark(#dbe4e7,#24363c);--ok:#1f8a4c;--bad:#c62828}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Heebo,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--teal);color:#fff;padding:36px 20px 30px}
+header div,main{max-width:720px;margin:0 auto}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.08;margin:0 0 10px;font-weight:800}
+header p{margin:0;font-size:18px;opacity:.92}
+main{padding:20px 16px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+h2{font-size:21px;margin:0 0 8px}
+ol{margin:6px 0 0;padding-inline-start:22px}li{margin:4px 0}
+label{display:block;font-weight:500;margin:14px 0 4px}
+input{width:100%;font:16px Heebo,sans-serif;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);direction:ltr;text-align:left}
+input:focus,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+small{color:var(--mute);display:block;margin-top:4px;font-size:14px}
+a{color:var(--teal)}:root[data-theme=dark] a{color:#7fd3d9}@media (prefers-color-scheme:dark){a{color:#7fd3d9}}
+button{font:700 18px Heebo,sans-serif;min-height:48px;padding:10px 22px;border:0;border-radius:12px;background:var(--acc);color:#fff;cursor:pointer;width:100%;margin-top:18px}
+button.sec{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:500;font-size:16px}
+button:disabled{opacity:.55;cursor:wait}
+.note{background:light-dark(#fff4f8,#2a1720);border:1px solid light-dark(#ffc6da,#5a2a3b);border-radius:10px;padding:12px;font-size:15px;margin-top:12px}
+#log{list-style:none;padding:0;margin:12px 0 0;font-size:15px}
+#log li{padding:6px 0;border-bottom:1px solid var(--line)}
+#log li.ok::before{content:"✓ ";color:var(--ok);font-weight:700}
+#log li.bad{color:var(--bad)}
+.addons{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;margin-top:10px;font-size:15px;color:var(--mute)}
+#done{display:none}
+</style>
+<header><div>
+<h1>Stremio בעברית, מוכן בלחיצה אחת</h1>
+<p>15 תוספים בסידור קבוע: קטלוגים לפי שירות, ערוצי ישראל, כתוביות בעברית ומקורות דרך TorBox. אתם מזינים רק את הפרטים שלכם.</p>
+</div></header>
+
+<main>
+<section>
+<h2>לפני שמתחילים</h2>
+<ol>
+<li>פתחו חשבון חינמי ב-<a href="https://www.stremio.com/register" rel="noopener">Stremio</a>, אם אין לכם.</li>
+<li>היכנסו ל-<a href="https://torbox.app/settings" rel="noopener">TorBox</a> (חשבון בתשלום), והעתיקו את ה-API Key מעמוד ההגדרות.</li>
+<li>עדיף למלא את הדף הזה בטלפון או במחשב, ולא בטלוויזיה.</li>
+</ol>
+</section>
+
+<section>
+<h2>הפרטים שלכם</h2>
+<form id="f" autocomplete="off">
+<label for="email">מייל של Stremio</label>
+<input id="email" type="email" required autocomplete="username" inputmode="email">
+<label for="pass">סיסמה של Stremio</label>
+<input id="pass" type="password" required autocomplete="current-password">
+<label for="tb">מפתח TorBox</label>
+<input id="tb" type="password" required autocomplete="off" spellcheck="false">
+<label for="rd">מפתח Real-Debrid (לא חובה)</label>
+<input id="rd" type="password" autocomplete="off" spellcheck="false">
+<small>רק אם יש לכם גם Real-Debrid. המפתח נמצא ב-<a href="https://real-debrid.com/apitoken" rel="noopener">real-debrid.com/apitoken</a>.</small>
+<div class="note">הסיסמה והמפתחות נשלחים ישירות מהדפדפן שלכם לשרתים של Stremio, ולא לשום מקום אחר. הדף לא שומר אותם. בסוף ההתקנה הוא מתנתק מהחשבון.</div>
+<button id="go" type="submit">התקן את כל התוספים</button>
+</form>
+<ul id="log" aria-live="polite"></ul>
+</section>
+
+<section id="done">
+<h2>ההתקנה הסתיימה. מה עכשיו?</h2>
+<ol>
+<li>בטלוויזיה, פתחו את Stremio והתחברו עם אותו מייל. כל התוספים יופיעו לבד.</li>
+<li>בהגדרות (Settings) של Stremio, בחרו בכתוביות: Hebrew.</li>
+<li>אם יש לכם Trakt: בהגדרות, תחת Integrations, לחצו על Trakt והתחברו.</li>
+</ol>
+<button class="sec" id="undo" type="button">ביטול: החזר את התוספים שהיו לי קודם</button>
+</section>
+
+<section>
+<h2>מה יותקן, לפי הסדר</h2>
+<div class="addons" id="list"></div>
+</section>
+</main>
+
+<script>
+{
+const API='https://api.strem.io/api/';
+const TQ='qualityfilter=threed,scr,cam,unknown%7Climit=5%7Cdebridoptions=nodownloadlinks,nocatalog%7C';
+const FIXED=[
+ {u:'https://stremio7rd-movies-online-dates.vercel.app/manifest.json'},
+ {u:'https://aiometadata.elfhosted.com/stremio/ef27b1c2-a65f-4741-a559-a514fcd8ea3d/manifest.json'},
+ {u:'https://israel-tv.israeltv2.workers.dev/manifest.json'},
+ {u:'https://v3-cinemeta.strem.io/manifest.json',official:true,cats:['last-videos','calendar-videos']},
+ {u:'https://4b139a4b7f94-wizdom-stremio-v2.baby-beamup.club/manifest.json'},
+ {u:'https://4b139a4b7f94-ktuvit-stremio.baby-beamup.club/manifest.json'},
+ {u:'https://opensubtitles.stremio.homes/he%7Cen/ai-translated=true%7Cfrom=all%7Cauto-adjustment=true/manifest.json'},
+ {u:'https://gtsubs.strem.top/he/manifest.json'},
+ {u:'https://stremio7rd-streailer-hebrew.vercel.app/%7B%22language%22%3A%22he-IL%22%2C%22externalLink%22%3Afalse%2C%22showRecap%22%3Afalse%2C%22onlyRecaps%22%3Afalse%7D/manifest.json'},
+ {u:'https://rating-aggregator.elfhosted.com/manifest.json',name:'🎯 דירוגים'},
+ {u:'https://cinemeta-catalogs.strem.io/imdbRating/manifest.json'},
+ {u:'https://cinemeta-catalogs.strem.io/top/manifest.json'},
+ {u:'https://cinemeta-catalogs.strem.io/year/manifest.json'}
+];
+const LABELS=['Torrentio RD (אם הוזן מפתח)','Torrentio TB','מתי יגיע לרשת?','AIOMetadata: קטלוגים בעברית','Israel TV','Cinemeta','Wizdom','Ktuvit','OpenSubtitles v3+','GTSubs','Streailer (טריילרים)','🎯 דירוגים','Worth Watching','Popular','New'];
+const DROP=['org.stremio.local','org.stremio.opensubtitlesv3','org.stremio.watchhub'];
+const $=i=>document.getElementById(i);
+$('list').innerHTML=LABELS.map((n,i)=>'<div>'+(i+1)+'. '+n.replace(/[<&]/g,'')+'</div>').join('');
+const log=(t,c)=>{const li=document.createElement('li');li.textContent=t;if(c)li.className=c;$('log').appendChild(li);return li};
+const call=async(method,body)=>{const r=await fetch(API+method,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();if(j.error){const m=j.error.message||'';throw new Error(/not found/i.test(m)?'לא נמצא חשבון Stremio עם המייל הזה':/password/i.test(m)?'הסיסמה של Stremio שגויה':m||'שגיאה מהשרת של Stremio')}return j.result};
+const getManifest=async u=>{const r=await fetch(u);if(!r.ok)throw new Error('התוסף לא ענה: '+new URL(u).host);return r.json()};
+const desc=(u,m,official)=>({transportUrl:u,transportName:'http',manifest:m,flags:{official:!!official,protected:!!official}});
+let session=null;
+const login=async()=>{const r=await call('login',{type:'Login',email:$('email').value.trim(),password:$('pass').value,facebook:false});return r.authKey};
+const backupKey=()=>'stremio-he-backup:'+$('email').value.trim().toLowerCase();
+
+$('f').addEventListener('submit',async e=>{
+ e.preventDefault();$('log').innerHTML='';$('done').style.display='none';
+ const tb=$('tb').value.trim(),rd=$('rd').value.trim();
+ if(tb.length<20){log('מפתח ה-TorBox נראה קצר מדי. בדקו שהעתקתם את כולו.','bad');return}
+ $('go').disabled=true;let auth=null;
+ try{
+  log('מתחבר לחשבון Stremio…');
+  auth=await login();log('מחובר','ok');
+  const cur=(await call('addonCollectionGet',{type:'AddonCollectionGet',authKey:auth,update:true})).addons||[];
+  try{localStorage.setItem(backupKey(),JSON.stringify(cur))}catch(_){}
+  log('נשמר גיבוי של '+cur.length+' התוספים הקיימים','ok');
+  const list=[];
+  if(rd){const u='https://torrentio.strem.fun/'+TQ+'realdebrid='+encodeURIComponent(rd)+'/manifest.json';list.push(desc(u,await getManifest(u)))}
+  const tu='https://torrentio.strem.fun/'+TQ+'torbox='+encodeURIComponent(tb)+'/manifest.json';
+  list.push(desc(tu,await getManifest(tu)));
+  log('Torrentio הוגדר עם המפתח שלכם','ok');
+  const ms=await Promise.all(FIXED.map(a=>getManifest(a.u)));
+  FIXED.forEach((a,i)=>{const m=ms[i];if(a.name)m.name=a.name;if(a.cats)m.catalogs=(m.catalogs||[]).filter(c=>a.cats.includes(c.id));list.push(desc(a.u,m,a.official))});
+  log(FIXED.length+' תוספים נוספים מוכנים','ok');
+  const have=new Set(list.map(d=>d.transportUrl));const ids=new Set(list.map(d=>d.manifest.id));
+  const extra=cur.filter(d=>!have.has(d.transportUrl)&&!DROP.includes(d.manifest&&d.manifest.id)&&!(ids.has(d.manifest&&d.manifest.id)&&d.manifest.id!=='com.stremio.torrentio.addon'));
+  const fin=list.concat(extra);
+  await call('addonCollectionSet',{type:'AddonCollectionSet',authKey:auth,addons:fin});
+  log('הותקנו '+list.length+' תוספים בסידור הנכון'+(extra.length?' (ו-'+extra.length+' שהיו לכם נשארו בסוף)':''),'ok');
+  $('done').style.display='block';$('done').scrollIntoView({behavior:'smooth'});
+ }catch(err){log('נכשל: '+err.message,'bad')}
+ finally{
+  if(auth){try{await call('logout',{type:'Logout',authKey:auth})}catch(_){}}
+  $('pass').value='';$('tb').value='';$('rd').value='';$('go').disabled=false;
+ }
+});
+
+$('undo').addEventListener('click',async()=>{
+ let prev;try{prev=JSON.parse(localStorage.getItem(backupKey())||'null')}catch(_){}
+ if(!prev){log('לא נמצא גיבוי בדפדפן הזה.','bad');return}
+ if(!$('pass').value){log('כדי לשחזר, הזינו שוב את הסיסמה של Stremio למעלה ולחצו כאן שוב.','bad');$('pass').focus();return}
+ let auth=null;
+ try{auth=await login();await call('addonCollectionSet',{type:'AddonCollectionSet',authKey:auth,addons:prev});log('התוספים הקודמים הוחזרו ('+prev.length+')','ok')}
+ catch(err){log('השחזור נכשל: '+err.message,'bad')}
+ finally{if(auth){try{await call('logout',{type:'Logout',authKey:auth})}catch(_){}}$('pass').value=''}
+});
+}
+</script>
+</body>
+</html>
